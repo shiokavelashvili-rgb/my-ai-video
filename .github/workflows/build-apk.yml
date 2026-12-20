@@ -16,7 +16,11 @@ jobs:
 
       - name: Extract project ZIP
         run: unzip -q My_AI_Video_Android.zip -d project
-
+      - name: Apply updated MainActivity
+        run: |
+          MAIN=$(find project/android/app/src/main -name MainActivity.kt | head -n 1)
+          test -n "$MAIN"
+          cp MainActivity.kt "$MAIN"
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
